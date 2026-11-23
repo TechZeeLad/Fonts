@@ -14,5 +14,7 @@ services:
       TZL_ADMIN_PASSWORD: "${TZL_ADMIN_PASSWORD:-}"
       # Set to 1 when a reverse proxy (Nginx, Caddy, Traefik, Cloudflare) terminates HTTPS in front of this container.
       TZL_TRUST_PROXY: "${TZL_TRUST_PROXY:-1}"
+      # How often (seconds) the drop-in folder data/import/ is checked for new font folders.
+      TZL_IMPORT_INTERVAL: "${TZL_IMPORT_INTERVAL:-30}"
     volumes:
       - ./data:/var/www/html/data   # fonts, settings, stats: back this folder up

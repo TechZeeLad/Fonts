@@ -74,6 +74,27 @@ fonts.example.com {
 
 Uploading a `.ttf` or `.otf` automatically creates a `.woff2` next to it (Docker image includes the tools). Files are named `Family-Style.ext`; font URLs contain a content hash, so replacing a file updates everyone's cache correctly. Changing fonts bumps the **manifest version** (`/api/manifest.json`), which cached copies use to refresh.
 
+## Drop-in fonts (no admin form needed)
+
+Copy a font folder, or a `.zip`, into `data/import/` and it is added within about 30 seconds. Weights, italics, variable axes, languages, designer, copyright and WOFF2 are read from the files themselves, exactly like an upload in the admin portal.
+
+```
+data/import/
+  Inter/
+    Inter-Regular.ttf       any mix of TTF / OTF / WOFF / WOFF2, subfolders are fine
+    Inter-Bold.ttf
+    OFL.txt                 optional: license text, the license type is detected from it
+    meta.json               optional: details the files cannot tell us
+```
+
+`meta.json` (every key optional): `family`, `category` (sans-serif, serif, display, handwriting, monospace), `designer`, `license` (OFL-1.1, Apache-2.0, UFL-1.0, MIT, CC0-1.0, CC-BY-4.0, Other), `license_url`, `source_url`, `copyright`, `description`, `tags`, `subsets`, `featured`, `published`.
+
+- If the license cannot be determined (nothing in `meta.json`, no `OFL.txt` / `LICENSE.txt`), the font is added **unpublished** so nothing with an unknown license goes public. Review it in Admin > Fonts and publish it.
+- Dropping the same family again adds or replaces styles; it never creates a duplicate. Re-importing re-applies `meta.json`.
+- Source folders are never changed or deleted. Folders starting with `_` or `.` are ignored.
+- Results are listed in `data/import/_results.txt`, in Admin > Activity and in `docker compose logs tzl-fonts`.
+- Run it by hand: `docker compose exec -u www-data tzl-fonts php bin/import.php` (add `--force` to re-import everything). Change the check interval with `TZL_IMPORT_INTERVAL` (seconds).
+
 ## Using the service
 
 ```html
