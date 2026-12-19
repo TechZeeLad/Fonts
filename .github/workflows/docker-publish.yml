@@ -18,7 +18,9 @@ jobs:
     permissions: { contents: read, packages: write }
     steps:
       - uses: actions/checkout@v4
+      - name: Image name (registry names must be lowercase)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/tzl-fonts" >> "$GITHUB_ENV"
       - uses: docker/login-action@v3
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: docker/build-push-action@v6
-        with: { context: ., push: true, tags: "ghcr.io/techzeeland/tzl-fonts:latest" }
+        with: { context: ., push: true, tags: "${{ env.IMAGE }}:latest" }
