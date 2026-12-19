@@ -5,7 +5,7 @@ services:
     ports: ["1026:80"]
     restart: unless-stopped
     environment:
-      # Root domain of all TechZeeLand services. Change it once when you move to a new domain.
+      # Root domain of all TechZeeLad services. Change it once when you move to a new domain.
       TZL_ROOT_DOMAIN: "${TZL_ROOT_DOMAIN:-rayaz.org}"
       # Public URL of your instance (used in generated CSS and embed code). Can also be set in Admin > Settings.
       TZL_BASE_URL: "${TZL_BASE_URL:-https://fonts.rayaz.org}"
@@ -14,6 +14,20 @@ services:
       TZL_ADMIN_PASSWORD: "${TZL_ADMIN_PASSWORD:-}"
       # Set to 1 when a reverse proxy (Nginx, Caddy, Traefik, Cloudflare) terminates HTTPS in front of this container.
       TZL_TRUST_PROXY: "${TZL_TRUST_PROXY:-1}"
+      TZL_BRAND_NAME: "${TZL_BRAND_NAME:-TechZeeLad}"   # brand name shown in footer, menus, social cards
+      TZL_BRAND_HANDLE: "${TZL_BRAND_HANDLE:-TechZeeLad}"   # social + GitHub handle (youtube.com/@..., github.com/...)
+      TZL_BRAND_DOMAIN: "${TZL_BRAND_DOMAIN:-techzeelad.com}"   # your own domain, used in hints
+      TZL_CONTACT_EMAIL: "${TZL_CONTACT_EMAIL:-}"   # public contact address (contact page, privacy policy)
+      TZL_SOURCE_URL: "${TZL_SOURCE_URL:-}"   # GitHub URL of this service
+      TZL_SITE_NAME: "${TZL_SITE_NAME:-}"   # override the site name
+      TZL_TAGLINE: "${TZL_TAGLINE:-}"   # override the tagline
+      TZL_OWNER_NAME: "${TZL_OWNER_NAME:-}"   # footer 'Made by ...' name
+      TZL_OWNER_URL: "${TZL_OWNER_URL:-}"   # footer 'Made by ...' link
+      TZL_ACCENT: "${TZL_ACCENT:-}"   # accent colour, e.g. #6cc6af
+      TZL_FOOTER_TEXT: "${TZL_FOOTER_TEXT:-}"   # footer sentence ({year} {site} allowed)
+      TZL_ROBOTS_INDEX: "${TZL_ROBOTS_INDEX:-}"   # 0 = ask search engines not to index
+      TZL_SHOW_SERVICES: "${TZL_SHOW_SERVICES:-}"   # 0 = hide links to the other services
+      TZL_SOCIAL_LINKS: '${TZL_SOCIAL_LINKS:-}'   # JSON list: [{"icon":"youtube","label":"YouTube","url":"https://..."}]
       # How often (seconds) the drop-in folder data/import/ is checked for new font folders.
       TZL_IMPORT_INTERVAL: "${TZL_IMPORT_INTERVAL:-30}"
     volumes:

@@ -234,7 +234,7 @@ final class Admin
             . '<div class="field-row">' . Ui::text('License name', 'license_name', $s['license_name'], ['maxlength' => 30]) . Ui::text('License URL', 'license_url', $s['license_url'], ['type' => 'url']) . '</div>');
         $h .= Ui::card('Domain', 'globe',
             Ui::text('Public URL of this service', 'base_url', $s['base_url'], ['type' => 'url', 'placeholder' => 'https://example.rayaz.org', 'hint' => 'Used for canonical links, the sitemap and embed snippets. Leave empty to detect it from the request (set it when behind a proxy).'])
-            . Ui::text('Root domain of all TechZeeLand services', 'root_domain', $s['root_domain'], ['placeholder' => Kit::DEFAULT_ROOT_DOMAIN, 'hint' => 'Moving to a new domain? Change this one value (for example <code>techzeeland.com</code>) in each service. The subdomains <code>fonts</code>, <code>icons</code>, <code>qrcode</code> and <code>assignmentcovergenerator</code> are added automatically and every icon, font and cross-link follows.'])
+            . Ui::text('Root domain of all ' . Kit::brand() . ' services', 'root_domain', $s['root_domain'], ['placeholder' => Kit::DEFAULT_ROOT_DOMAIN, 'hint' => 'Moving to a new domain? Change this one value (for example <code>' . Kit::e(Kit::brandDomain()) . '</code>) in each service. The subdomains <code>fonts</code>, <code>icons</code>, <code>qrcode</code> and <code>assignmentcovergenerator</code> are added automatically and every icon, font and cross-link follows.'])
             . '<div class="table-wrap"><table class="data-table"><thead><tr><th>Service</th><th>Resolved URL</th><th>Override (optional)</th></tr></thead><tbody>' . $rows . '</tbody></table></div>'
             . '<p class="hint">Current root domain: <code>' . Kit::e(Kit::rootDomain()) . '</code>. The icon stylesheet is <code>' . Kit::e(Kit::iconCssUrl()) . '</code>.</p>');
         $h .= '<div class="form-actions"><button class="btn btn-primary" type="submit">' . Kit::icon('save') . ' Save</button></div></form>';
@@ -258,7 +258,7 @@ final class Admin
         }
         $root = strtolower((string)preg_replace('#^https?://#i', '', self::str('root_domain', 120)));
         $root = trim($root, '/ ');
-        if ($root !== '' && !preg_match('/^[a-z0-9.\-]+$/', $root)) { $errors[] = 'Root domain may only contain letters, numbers, dots and hyphens (e.g. techzeeland.com).'; } else { $new['root_domain'] = $root; }
+        if ($root !== '' && !preg_match('/^[a-z0-9.\-]+$/', $root)) { $errors[] = 'Root domain may only contain letters, numbers, dots and hyphens (e.g. ' . Kit::brandDomain() . ').'; } else { $new['root_domain'] = $root; }
         if ($errors) { foreach ($errors as $e) { self::flash('err', Kit::e($e)); } self::back('/admin/site'); }
         Site::save($new);
         Json::log('Updated site & domain settings');
@@ -288,10 +288,10 @@ final class Admin
             . '<div class="footer-edit"><div class="field"><label>New column title</label><input type="text" name="footer_columns[' . $i . '][title]" maxlength="40" placeholder="Optional"></div>' . Ui::linkEditor('footer_cols_links_' . $i, [], false, true) . '</div>'
             . (is_array(Site::get('footer_columns')) ? '<label class="row-check mt"><input type="checkbox" name="footer_reset" value="1"><span class="switch"></span><span class="row-check-label">Reset footer columns to the default</span></label>' : ''));
         $h .= Ui::card('Social & support links', 'share', Ui::linkEditor('social_links', Site::socialLinks())
-            . '<p class="hint">Icon names come from the <a href="' . Kit::e(Kit::service('icons')) . '/icons" target="_blank" rel="noopener">TechZeeLand Icons</a> library (for example <code>youtube</code>, <code>github</code>, <code>pathaopay</code>).</p>');
+            . '<p class="hint">Icon names come from the <a href="' . Kit::e(Kit::service('icons')) . '/icons" target="_blank" rel="noopener">' . Kit::e(Kit::brand()) . ' Icons</a> library (for example <code>youtube</code>, <code>github</code>, <code>heart</code>).</p>');
         $h .= Ui::card('Footer text & services', 'file-text',
             Ui::area('Footer sentence', 'footer_text', (string)Site::get('footer_text'), ['rows' => 2, 'maxlength' => 400, 'hint' => 'Tokens: <code>{year}</code> <code>{site}</code> <code>{owner}</code> <code>{license}</code>. Leave empty for the default sentence.'])
-            . '<div class="switch-list">' . Ui::check('show_services', 'Show links to the other TechZeeLand services (header menu and footer)', Site::on('show_services')) . '</div>'
+            . '<div class="switch-list">' . Ui::check('show_services', 'Show links to the other ' . Kit::brand() . ' services (header menu and footer)', Site::on('show_services')) . '</div>'
             . '<div class="field-row mt">' . Ui::text('Services heading', 'services_title', (string)Site::get('services_title'), ['maxlength' => 40]) . '</div>');
         $h .= '<div class="form-actions"><button class="btn btn-primary" type="submit">' . Kit::icon('save') . ' Save navigation</button></div></form>';
         self::page('Header & footer', 'navigation', $h);
@@ -557,7 +557,7 @@ final class Admin
             }
             $eco .= '</tbody></table></div>';
         }
-        $h .= Ui::card('TechZeeLand services status', 'activity', $eco . '<p><a class="btn btn-secondary" href="/admin/system?ping=1">' . Kit::icon('refresh') . ' Check all services now</a></p><p class="hint">Contacts the health endpoint of each service from this server (3 second timeout).</p>');
+        $h .= Ui::card(Kit::brand() . ' services status', 'activity', $eco . '<p><a class="btn btn-secondary" href="/admin/system?ping=1">' . Kit::icon('refresh') . ' Check all services now</a></p><p class="hint">Contacts the health endpoint of each service from this server (3 second timeout).</p>');
 
         $tools = '<form method="post" action="/admin/tools" class="tool-forms">' . Auth::field()
             . '<a class="btn btn-secondary" href="/admin/backup.zip">' . Kit::icon('archive') . ' Download backup (.zip)</a>'

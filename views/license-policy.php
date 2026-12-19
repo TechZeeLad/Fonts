@@ -5,7 +5,7 @@ $rows = '';
 foreach (Store::LICENSES as $k => [$name, $url]) {
     $rows .= '<tr><td><code>' . h($k) . '</code></td><td>' . ($url !== '' ? '<a href="' . h($url) . '" target="_blank" rel="noopener">' . h($name) . '</a>' : h($name)) . '</td></tr>';
 }
-View::page('Font License Policy', 'Which licenses TechZeeLand Fonts accepts and what they mean for you.', 'Font License Policy', 'Last updated: October 2026',
+View::page('Font License Policy', 'Which licenses TechZeeLad Fonts accepts and what they mean for you.', 'Font License Policy', 'Last updated: October 2026',
 '<h2>Our promise</h2>
 <p>Every font hosted here can be used <strong>for free, including in commercial work</strong>, without registration or attribution fees. We accept only fonts under licenses that guarantee this.</p>
 <h2>Accepted licenses</h2>

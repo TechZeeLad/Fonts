@@ -153,7 +153,7 @@ final class Layout
     public static function servicesMenu(): string
     {
         $self = (string)Kit::cfg('service', '');
-        $h = '<details class="svc-menu"><summary class="icon-btn" aria-label="TechZeeLand services" title="TechZeeLand services">' . Kit::icon('grid') . '</summary><div class="svc-pop"><p class="svc-title">' . self::e(Site::get('services_title')) . '</p>';
+        $h = '<details class="svc-menu"><summary class="icon-btn" aria-label="' . self::e(Kit::brand()) . ' services" title="' . self::e(Kit::brand()) . ' services">' . Kit::icon('grid') . '</summary><div class="svc-pop"><p class="svc-title">' . self::e(Site::get('services_title')) . '</p>';
         foreach (Kit::SERVICES as $k => $s) {
             $cur = $k === $self;
             $h .= '<a href="' . self::e($cur ? '/' : Kit::service($k)) . '"' . ($cur ? ' aria-current="true"' : '') . '>' . Kit::icon($s['icon']) . '<span><strong>' . self::e($s['name']) . '</strong><small>' . self::e($s['desc']) . '</small></span></a>';

@@ -3,7 +3,7 @@ use App\View;
 use App\Store;
 $mail = h(Store::setting('contact_email'));
 $gh = h(Store::setting('github_url'));
-View::page('Contribute a font', 'How to suggest or contribute an open-source font to TechZeeLand Fonts.', 'Contribute a font', 'Know a great open-source font that is missing? Help us add it.',
+View::page('Contribute a font', 'How to suggest or contribute an open-source font to TechZeeLad Fonts.', 'Contribute a font', 'Know a great open-source font that is missing? Help us add it.',
 '<h2>What we accept</h2>
 <p>A font can be added when <strong>all</strong> of these are true:</p>
 <ul>

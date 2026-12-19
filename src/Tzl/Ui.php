@@ -77,7 +77,7 @@ final class Ui
     /** Datalist of common icon names (the icons service has many more). */
     public static function iconList(): string
     {
-        $n = ['home', 'info', 'mail', 'book-open', 'font', 'sparkles', 'qr-code', 'barcode', 'file-pdf', 'github', 'youtube', 'facebook', 'instagram', 'tiktok', 'x', 'linkedin', 'whatsapp', 'pathaopay', 'heart', 'globe', 'star-outline', 'download', 'code', 'shield-check', 'life-buoy', 'rocket', 'tag', 'phone', 'message-square', 'map-pin', 'link'];
+        $n = ['home', 'info', 'mail', 'book-open', 'font', 'sparkles', 'qr-code', 'barcode', 'file-pdf', 'github', 'youtube', 'facebook', 'instagram', 'tiktok', 'x', 'linkedin', 'whatsapp', 'heart', 'globe', 'star-outline', 'download', 'code', 'shield-check', 'life-buoy', 'rocket', 'tag', 'phone', 'message-square', 'map-pin', 'link'];
         $h = '<datalist id="zi-names">';
         foreach ($n as $x) { $h .= '<option value="' . $x . '">'; }
         return $h . '</datalist>';

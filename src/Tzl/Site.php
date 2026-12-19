@@ -8,14 +8,19 @@ namespace Tzl;
  */
 final class Site
 {
-    public const SOCIAL_DEFAULT = [
-        ['icon' => 'youtube',   'label' => 'YouTube',   'url' => 'https://www.youtube.com/@TechZeeLand'],
-        ['icon' => 'facebook',  'label' => 'Facebook',  'url' => 'https://www.facebook.com/TechZeeLand'],
-        ['icon' => 'instagram', 'label' => 'Instagram', 'url' => 'https://www.instagram.com/TechZeeLand'],
-        ['icon' => 'tiktok',    'label' => 'TikTok',    'url' => 'https://www.tiktok.com/@TechZeeLand'],
-        ['icon' => 'github',    'label' => 'GitHub',    'url' => 'https://github.com/TechZeeLand'],
-        ['icon' => 'pathaopay', 'label' => 'Support',   'url' => 'https://pathaopay.me/@azlanaziz'],
-    ];
+    /** Default social links, built from the brand handle (Kit::BRAND_HANDLE / TZL_BRAND_HANDLE). */
+    public static function socialDefaults(): array
+    {
+        $h = Kit::brandHandle();
+        return [
+            ['icon' => 'youtube',   'label' => 'YouTube',   'url' => 'https://youtube.com/@' . $h],
+            ['icon' => 'facebook',  'label' => 'Facebook',  'url' => 'https://www.facebook.com/' . $h],
+            ['icon' => 'instagram', 'label' => 'Instagram', 'url' => 'https://www.instagram.com/' . $h],
+            ['icon' => 'tiktok',    'label' => 'TikTok',    'url' => 'https://www.tiktok.com/@' . $h],
+            ['icon' => 'github',    'label' => 'GitHub',    'url' => 'https://github.com/' . $h],
+            ['icon' => Kit::supportIcon(), 'label' => Kit::supportLabel(), 'url' => Kit::supportUrl()],
+        ];
+    }
 
     public const BASE_DEFAULTS = [
         // identity
@@ -29,12 +34,12 @@ final class Site
         'svc_icons'       => '',
         'svc_qr'          => '',
         'svc_cover'       => '',
-        'contact_email'   => 'azlanaziz@rayaz.org',
+        'contact_email'   => '',           // set TZL_CONTACT_EMAIL (or Admin > Site)
         'github_url'      => '',
         'github_label'    => 'Source on GitHub',
         'show_github'     => true,
-        'owner_name'      => 'TechZeeLand',
-        'owner_url'       => 'https://github.com/TechZeeLand',
+        'owner_name'      => '',           // default: brand name
+        'owner_url'       => '',           // default: https://github.com/<brand handle>
         'license_name'    => 'AGPL-3.0',
         'license_url'     => 'https://www.gnu.org/licenses/agpl-3.0.html',
         // look
@@ -48,7 +53,7 @@ final class Site
         'footer_columns'  => null,
         'social_links'    => null,
         'show_services'   => true,
-        'services_title'  => 'More from TechZeeLand',
+        'services_title'  => '',           // default: More from <brand>
         'footer_text'     => '',
         // announcement bar
         'announcement_on'   => false,
@@ -79,12 +84,34 @@ final class Site
     public static function defaults(): array
     {
         $d = self::BASE_DEFAULTS;
-        $d['site_name']   = (string)Kit::cfg('name', 'TechZeeLand');
+        $d['owner_name']     = Kit::brand();
+        $d['owner_url']      = 'https://github.com/' . Kit::brandHandle();
+        $d['services_title'] = 'More from ' . Kit::brand();
+        $d['site_name']   = (string)Kit::cfg('name', Kit::brand());
         $d['short_name']  = (string)Kit::cfg('short', $d['site_name']);
         $d['tagline']     = (string)Kit::cfg('tagline', '');
         $d['description'] = (string)Kit::cfg('description', '');
         $d['github_url']  = (string)Kit::cfg('github', '');
         foreach ((array)Kit::cfg('defaults', []) as $k => $v) { $d[$k] = $v; }
+        return self::envOverrides($d);
+    }
+
+    /**
+     * Every setting can be given as an environment variable: TZL_ + the setting name in capitals, for example
+     * TZL_CONTACT_EMAIL, TZL_ACCENT, TZL_SITE_NAME, TZL_FOOTER_TEXT, TZL_SHOW_SERVICES=0, TZL_ROBOTS_INDEX=0.
+     * Yes/no settings accept 1/0, true/false, on/off. List settings (TZL_SOCIAL_LINKS, TZL_HEADER_LINKS,
+     * TZL_FOOTER_COLUMNS) take JSON. These are the defaults; values saved in the admin portal take priority.
+     */
+    private static function envOverrides(array $d): array
+    {
+        foreach ($d as $k => $v) {
+            $raw = getenv('TZL_' . strtoupper($k));
+            if ($raw === false || $raw === '') { continue; }
+            if (is_bool($v)) { $d[$k] = in_array(strtolower(trim($raw)), ['1', 'true', 'yes', 'on'], true); }
+            elseif ($v === null || is_array($v)) { $j = json_decode($raw, true); if (is_array($j)) { $d[$k] = $j; } }
+            elseif (is_int($v)) { $d[$k] = (int)$raw; }
+            else { $d[$k] = $raw; }
+        }
         return $d;
     }
 
@@ -93,9 +120,26 @@ final class Site
         if (self::$cache === null) {
             $s = Json::read('site.json', null);
             if (!is_array($s)) { $s = Json::read('settings.json', []); } // settings from TZL Fonts 1.x
-            self::$cache = array_merge(self::defaults(), is_array($s) ? $s : []);
+            self::$cache = array_merge(self::defaults(), self::upgradeLegacyBrand(is_array($s) ? $s : []));
         }
         return self::$cache;
+    }
+
+    /** Saved settings written under an older spelling of the brand (see Kit::BRAND_LEGACY) are upgraded on read. */
+    private static function upgradeLegacyBrand($v)
+    {
+        if (is_array($v) && ($v['icon'] ?? '') === 'pathaopay') { // old support link -> current one
+            return ['icon' => Kit::supportIcon(), 'label' => Kit::supportLabel(), 'url' => Kit::supportUrl()];
+        }
+        if (is_array($v)) { foreach ($v as $k => $x) { $v[$k] = self::upgradeLegacyBrand($x); } return $v; }
+        if (!is_string($v) || $v === '') { return $v; }
+        $isUrl = (bool)preg_match('#^https?://#i', $v);
+        foreach (Kit::BRAND_LEGACY as $old) {
+            $v = $isUrl
+                ? str_ireplace('/' . $old, '/' . Kit::brandHandle(), str_ireplace('@' . $old, '@' . Kit::brandHandle(), $v))
+                : str_replace($old, Kit::brand(), $v);
+        }
+        return $v;
     }
 
     /** Raw value. Safe to call before Kit::boot() finished (returns '' then). */
@@ -222,7 +266,7 @@ final class Site
         $v = self::get('social_links');
         if (is_array($v)) { return $v; }
         $out = [];
-        foreach (self::SOCIAL_DEFAULT as $s) { $out[] = ['label' => $s['label'], 'url' => $s['url'], 'icon' => $s['icon'], 'new' => true]; }
+        foreach (self::socialDefaults() as $s) { $out[] = ['label' => $s['label'], 'url' => $s['url'], 'icon' => $s['icon'], 'new' => true]; }
         return $out;
     }
 

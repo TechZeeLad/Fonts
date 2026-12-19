@@ -4,7 +4,7 @@ namespace Tzl;
 
 /**
  * TZL Kit core: paths, env, URLs, service registry, security headers, small helpers.
- * Identical in every TechZeeLand PHP service. Project specifics are passed to Kit::boot().
+ * Identical in every TechZeeLad PHP service. Project specifics are passed to Kit::boot().
  */
 final class Kit
 {
@@ -18,6 +18,17 @@ final class Kit
         'cover' => ['name' => 'Assignment Cover Generator', 'sub' => 'assignmentcovergenerator', 'icon' => 'file-pdf', 'desc' => 'Print-ready assignment cover pages as PDF'],
     ];
     public const DEFAULT_ROOT_DOMAIN = 'rayaz.org';
+
+    /**
+     * BRAND: the name, social handle and own domain are defined here and nowhere else. To rebrand,
+     * edit these three constants or set env vars (no code change): TZL_BRAND_NAME, TZL_BRAND_HANDLE, TZL_BRAND_DOMAIN.
+     * Everything else (footer, header menu, social links, privacy text, GitHub links) is derived from them.
+     */
+    public const BRAND_NAME   = 'TechZeeLad';
+    public const BRAND_HANDLE = 'TechZeeLad';     // @handle on YouTube/TikTok/Instagram, GitHub org, Facebook page
+    public const BRAND_DOMAIN = 'techzeelad.com'; // the brand's own domain (not live yet; used in hints and docs)
+    /** Older spellings of the brand. Saved admin settings that still contain one are upgraded automatically. */
+    public const BRAND_LEGACY = ['TechZeeLand'];
 
     public static string $root = '';
     public static string $data = '';
@@ -66,6 +77,29 @@ final class Kit
     {
         $v = getenv($key);
         return ($v === false || $v === '') ? $default : (string)$v;
+    }
+
+    public static function brand(): string
+    {
+        $n = trim(self::env('TZL_BRAND_NAME', self::BRAND_NAME));
+        return $n !== '' ? mb_substr($n, 0, 60) : self::BRAND_NAME;
+    }
+
+    public static function brandHandle(): string
+    {
+        $h = (string)preg_replace('/[^A-Za-z0-9._-]/', '', self::env('TZL_BRAND_HANDLE', self::BRAND_HANDLE));
+        return $h !== '' ? $h : self::BRAND_HANDLE;
+    }
+
+    /** Support/donation link: https://www.supportkori.com/<handle>. Override with TZL_SUPPORT_URL, TZL_SUPPORT_ICON, TZL_SUPPORT_LABEL. */
+    public static function supportUrl(): string   { return self::env('TZL_SUPPORT_URL', 'https://www.supportkori.com/' . self::brandHandle()); }
+    public static function supportIcon(): string  { return self::env('TZL_SUPPORT_ICON', 'heart'); } // set to supportkori once that icon is in the icon library
+    public static function supportLabel(): string { return self::env('TZL_SUPPORT_LABEL', 'Support'); }
+
+    public static function brandDomain(): string
+    {
+        $d = strtolower(trim((string)preg_replace('#^https?://#i', '', self::env('TZL_BRAND_DOMAIN', self::BRAND_DOMAIN)), '/ '));
+        return preg_match('/^[a-z0-9.\-]+$/', $d) ? $d : self::BRAND_DOMAIN;
     }
 
     public static function trustProxy(): bool { return self::env('TZL_TRUST_PROXY') === '1'; }

@@ -51,7 +51,7 @@ final class Pages
                     . "## What we process\n\n- **Anonymous statistics.** Daily totals such as page views and feature usage. No IP addresses, no user agents and no identifiers are stored with them.\n"
                     . "- **Server logs.** Your hosting provider's web server may keep standard access logs (IP address, time, requested URL) for security and troubleshooting.\n"
                     . "- **Your own browser.** Your theme choice and, where a feature offers it, saved settings stay in your browser's local storage and never leave your device.\n" . $extra . "\n\n"
-                    . "## Third-party services\n\nPages load the interface font from the TechZeeLand Fonts service and icons from the TechZeeLand Icons service. Those requests reveal your IP address to those services, like any web request.\n\n"
+                    . "## Third-party services\n\nPages load the interface font from the " . Kit::brand() . " Fonts service and icons from the " . Kit::brand() . " Icons service. Those requests reveal your IP address to those services, like any web request.\n\n"
                     . "## Your choices\n\nYou can clear local storage at any time. For any privacy question write to [{email}](mailto:{email}).\n\n"
                     . "_Last updated: {year}._"];
             case 'terms-and-conditions':
@@ -113,7 +113,9 @@ final class Pages
         $p = self::get($slug);
         if ($p === null) { Layout::error(404, 'search', 'Page not found', 'We could not find that page.'); }
         $tok = self::tokens();
-        $html = Markdown::render(strtr($p['md'], $tok));
+        $md = $p['md'];
+        if (trim($tok['{email}']) === '') { $md = str_replace('[{email}](mailto:{email})', '[our contact page](/contact)', $md); } // no address configured yet
+        $html = Markdown::render(strtr($md, $tok));
         Layout::page($p['title'], strtr($p['desc'], $tok), $p['title'], '', $html);
     }
 }

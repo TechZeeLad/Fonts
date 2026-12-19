@@ -1,6 +1,6 @@
-# TechZeeLand Fonts (TZL Fonts)
+# TechZeeLad Fonts (TZL Fonts)
 
-Official repo: [TechZeeLand/TZL-Fonts](https://github.com/TechZeeLand/TZL-Fonts)
+Official repo: [TechZeeLad/TZL-Fonts](https://github.com/TechZeeLad/TZL-Fonts)
 
 A free, open-source, self-hosted **font hosting service**, like Google Fonts, but fully open and built to be **cached on the consumer's own server**. Add one line of CSS to use a font, then let a tiny helper keep a copy on *your* server so your pages never wait on a third party. Only fonts that are free for commercial use are hosted. Plain PHP, no framework, no database, no tracking.
 
@@ -35,7 +35,7 @@ Without Docker (PHP 8.1+ with `mbstring`, `zip`, optional `curl`; optional `pyth
 php -d upload_max_filesize=32M -d post_max_size=48M -S localhost:8080 -t public public/index.php
 ```
 
-Pre-built image (after pushing to GitHub, see `.github/workflows`): `ghcr.io/techzeeland/tzl-fonts:latest`. In Portainer: *Stacks → Add stack*, paste `docker-compose.yml` (swap `build: .` for the `image:`).
+Pre-built image (after pushing to GitHub, see `.github/workflows`): `ghcr.io/techzeelad/tzl-fonts:latest`. In Portainer: *Stacks → Add stack*, paste `docker-compose.yml` (swap `build: .` for the `image:`).
 
 ### Configuration
 
@@ -46,7 +46,7 @@ Pre-built image (after pushing to GitHub, see `.github/workflows`): `ghcr.io/tec
 | `TZL_ADMIN_PASSWORD` | random | First admin password; if empty a random one is printed to the log once |
 | `TZL_TRUST_PROXY` | `0` | Set `1` behind a reverse proxy that terminates HTTPS (trusts `X-Forwarded-*`) |
 | `TZL_DATA_DIR` | `./data` | Where fonts, settings and stats live |
-| `TZL_ROOT_DOMAIN` | `rayaz.org` | Root domain of all TechZeeLand services; icons and fonts load from `icons.<root>` and `fonts.<root>` |
+| `TZL_ROOT_DOMAIN` | `rayaz.org` | Root domain of all TechZeeLad services; icons and fonts load from `icons.<root>` and `fonts.<root>` |
 
 Everything else (site name, caching times, CORS origin, announcement bar, upload limit…) is in **Admin → Settings**.
 
@@ -126,7 +126,7 @@ Five icons are new. Upload the files from [`new-icons/`](new-icons) to your icon
 | `new-icons/ui/database-refresh.svg` | `zi-database-refresh` | Caching / auto-refresh |
 | `new-icons/ui/file-font.svg` | `zi-file-font` | Font file downloads and chips |
 | `new-icons/ui/font-plus.svg` | `zi-font-plus` | Add font |
-| `new-icons/social/pathaopay.svg` | `zi-pathaopay` | Support link in the footer |
+| (planned) `new-icons/social/supportkori.svg` | `zi-supportkori` | Support link in the footer; until it exists the footer uses `zi-heart` (`TZL_SUPPORT_ICON`) |
 
 The icons are loaded as CSS masks, so the icon host must send `Access-Control-Allow-Origin: *` for `/i/*` (or at least allow this site's origin), and the Content-Security-Policy in `App::securityHeaders()` allows the icon origin automatically.
 
@@ -168,11 +168,11 @@ Only add fonts you have the right to redistribute under a license that allows fr
 
 Software: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, offer its source to your users. Fonts keep their own licenses (shown on each font page and included in every download). Alata is © The Alata Project Authors, SIL Open Font License 1.1.
 
-Made by [TechZeeLand](https://github.com/TechZeeLand) · azlanaziz@rayaz.org
+Made by [TechZeeLad](https://github.com/TechZeeLad)
 
 
 ## 2.0: shared TZL Kit
-The site shell, admin portal, settings, statistics and monitoring now come from the shared TZL Kit (`src/Tzl/`), identical in every TechZeeLand PHP service. New admin sections: Site & domains, Header & footer, Appearance, Pages & policies, SEO/ads/code, Traffic, System & backup, Security. Font-specific screens: Fonts, Add font, Delivery & caching.
+The site shell, admin portal, settings, statistics and monitoring now come from the shared TZL Kit (`src/Tzl/`), identical in every TechZeeLad PHP service. New admin sections: Site & domains, Header & footer, Appearance, Pages & policies, SEO/ads/code, Traffic, System & backup, Security. Font-specific screens: Fonts, Add font, Delivery & caching.
 
 
 ## Check a deployment

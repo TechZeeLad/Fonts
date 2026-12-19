@@ -12,7 +12,7 @@ $html = preg_replace('#^<h1 id="[^"]*">.*?</h1>\s*#s', '', $html, 1);
 $intro = '';
 if (preg_match('#^<blockquote>(.*?)</blockquote>\s*#s', $html, $m)) { $intro = $m[1]; $html = substr($html, strlen($m[0])); }
 
-View::head('Documentation', 'How to use TechZeeLand Fonts: the CSS API, caching fonts on your own server, JSON API, licensing and more.', ['nav' => 'docs']);
+View::head('Documentation', 'How to use TechZeeLad Fonts: the CSS API, caching fonts on your own server, JSON API, licensing and more.', ['nav' => 'docs']);
 ?>
 <main id="main-content" class="docs-wrap">
   <header class="docs-hero">

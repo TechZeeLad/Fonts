@@ -1,5 +1,5 @@
-/* TechZeeLand design system (TZL Kit). Theme: #6cc6af. Day + night via html[data-theme].
-   UI font Alata is loaded from the TechZeeLand Fonts service; this local copy is only a fallback. */
+/* TechZeeLad design system (TZL Kit). Theme: #6cc6af. Day + night via html[data-theme].
+   UI font Alata is loaded from the TechZeeLad Fonts service; this local copy is only a fallback. */
 @font-face {
     font-family: 'Alata Local';
     src: url('/assets/tzl/fonts/Alata-UI.woff2') format('woff2');

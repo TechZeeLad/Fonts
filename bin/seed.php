@@ -3,7 +3,7 @@
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require __DIR__ . '/../src/Tzl/Kit.php';
 require __DIR__ . '/../src/Store.php';
-Tzl\Kit::boot(['root' => dirname(__DIR__), 'service' => 'fonts', 'name' => 'TechZeeLand Fonts', 'defaults' => App\Store::DEFAULTS]);
+Tzl\Kit::boot(['root' => dirname(__DIR__), 'service' => 'fonts', 'name' => 'TechZeeLad Fonts', 'defaults' => App\Store::DEFAULTS]);
 App\App::init();
 App\FontService::seedIfEmpty();
 $pw = Tzl\Auth::ensureAdmin();
